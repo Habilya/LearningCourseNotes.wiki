@@ -150,4 +150,30 @@ Declare a custom delegate
 delegate int CalculateDelegate(
     int firstNumber, 
     int secondNumber);
+
+
+int AddFunction(int a, int b)
+{
+    return a + b;
+}
+
+int SubstractFunction(int a, int b)
+{
+    return a - b;
+}
+
+CalculateDelegate addDelegate = AddFunction;
+CalculateDelegate substractDelegate = SubstractFunction;
+
+void Calculate(CalculateDelegate calculateCallback)
+{
+    Console.WriteLine("Enter the first integer: ");
+    int a = int.Parse(Console.ReadLine());
+
+    Console.WriteLine("Enter the second integer: ");
+    int b = int.Parse(Console.ReadLine());
+
+    int result = calculateCallback(a, b);
+    Console.WriteLine($"The result is: {result}");
+}
 ```
