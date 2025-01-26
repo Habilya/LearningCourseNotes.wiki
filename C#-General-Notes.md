@@ -178,5 +178,9 @@ void Calculate(CalculateDelegate calculateCallback)
 }
 
 Calculate(addDelegate);
-Calculate(substractDelegate );
+Calculate(substractDelegate);
 ```
+
+## internal access modifier
+
+internal access modifier restricts access and visibility to the classes within the same assembly, internal methods and classes are non visible from other assemblies.
