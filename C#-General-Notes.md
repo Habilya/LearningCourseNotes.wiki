@@ -176,4 +176,7 @@ void Calculate(CalculateDelegate calculateCallback)
     int result = calculateCallback(a, b);
     Console.WriteLine($"The result is: {result}");
 }
+
+Calculate(addDelegate);
+Calculate(substractDelegate );
 ```
