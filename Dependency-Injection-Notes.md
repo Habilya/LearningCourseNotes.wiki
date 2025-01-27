@@ -30,3 +30,21 @@ public static class SomethingServiceCollectionExtensions
 * Singleton - Single instance of a dependency will be created and always returned throughout the lifetime of whole application
 * Transient - Every time you require it, new instance of dependency will be returned
 * Scoped    - Dependency lifetime is the scope of instance of a class
+
+## GetService GetRequiredService
+
+```csharp
+// or IServiceProvider serviceProvider
+var serviceProvider = services.BuildServiceProvider();
+
+// throws an exception if unresolved service
+var someservice = serviceProvider.GetRequiredService<OldFilesRemover>();
+// returns null if unresolved
+var someservice2 = serviceProvider.GetService<OldFilesRemover>();
+```
+
+
+
+
+
+
