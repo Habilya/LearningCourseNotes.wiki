@@ -1,4 +1,4 @@
-## use Extension methods in IOC container for fluidity
+## Use Extension methods in IOC container for fluidity
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -24,3 +24,9 @@ public static class SomethingServiceCollectionExtensions
 	}
 }
 ```
+
+## LifeTimes of dependencies
+
+* Singleton - Single instance of a dependency will be created and always returned throughout the lifetime of whole application
+* Transient - Every time you require it, new instance of dependency will be returned
+* Scoped    - Dependency lifetime is the scope of instance of a class
