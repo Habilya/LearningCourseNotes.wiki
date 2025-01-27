@@ -67,6 +67,24 @@ query performance without changing the physical order of data.
 ```
 
 
+## How to evaluate a sql query performance in mssql?
+
+There are several ways to evaluate the performance of a SQL query in Microsoft SQL Server (MSSQL). 
+Some of the methods include:
+
+1. Query Execution Plan: Use the "Display Estimated Execution Plan" option in SQL Server Management Studio to view the execution plan of the query. This will show how the query is being processed by the SQL Server engine and identify any potential performance bottlenecks.
+
+2. SQL Profiler: Use SQL Profiler to monitor and analyze the performance of the query in real-time. This tool helps you capture and analyze the query execution process, identify slow-performing queries, and troubleshoot performance issues.
+
+3. Database Tuning Advisor: Use the Database Tuning Advisor tool in SQL Server Management Studio to analyze the query workload and suggest improvements to enhance query performance. This tool provides recommendations for creating or modifying indexes, statistics, and other objects to optimize query performance.
+
+4. Performance Monitor: Use Performance Monitor to monitor the performance of the SQL Server instance, including CPU usage, memory usage, disk I/O, and other key performance metrics. This will help you identify any resource bottlenecks that may be affecting query performance.
+
+5. Execution Statistics: Use the SET STATISTICS TIME and SET STATISTICS IO options in SQL Server Management Studio to display the execution time and I/O statistics of the query. This will help you understand how long the query took to execute and how many I/O operations were performed.
+
+By using these methods, you can effectively evaluate the performance of a SQL query in Microsoft SQL Server and make necessary adjustments to optimize query performance.
+
+
 ## Why stringbuilder is better that string concatenation on very large string sets?
 
 Answer:
@@ -112,4 +130,37 @@ Learning curve: Dependency injection can have a steep learning curve,
 especially for developers who are new to the concept. 
 This can make it challenging to onboard new team members or work on existing codebases 
 that heavily rely on dependency injection.
+```
+
+## Git what is the difference between merge no fast forward and rebase?
+
+```
+When merging in git, 
+there are two main strategies to combine changes from one branch into another: 
+merge (no fast forward) 
+and rebase.
+
+
+Merge (no fast forward):
+With this strategy, when merging changes from one branch into another, 
+git creates a new merge commit to combine the changes.
+This strategy maintains the history of the branches and shows 
+a clear separation of where the merging occurred.
+It is recommended to use merge (no fast forward) when working on 
+a shared branch or when you want to preserve the history of the changes.
+
+Rebase:
+Rebasing is the process of moving the commits of one branch on top of another branch, 
+effectively rewriting the commit history.
+When rebasing, git applies each commit of the rebased branch 
+on top of the target branch, creating a linear history without any merge commits.
+This strategy makes the commit history cleaner and easier to understand, 
+but it can also introduce conflicts that need to be resolved.
+It is recommended to use rebase when working on 
+a feature branch that will eventually be merged into the main branch, 
+as it helps in maintaining a cleaner commit history.
+In summary, merge (no fast forward) creates a new merge commit when 
+combining changes, while rebase moves the commits of one branch on top of another branch. 
+The choice between merge and rebase depends 
+on the specific use case and preferences for the commit history.
 ```
