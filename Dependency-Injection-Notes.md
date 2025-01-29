@@ -43,7 +43,15 @@ var someservice = serviceProvider.GetRequiredService<OldFilesRemover>();
 var someservice2 = serviceProvider.GetService<OldFilesRemover>();
 ```
 
+## Resolving dependencies in service registration
 
+```csharp
+buildrt.Services.AddScoped(provider => 
+{
+    var logger = provider.GetRequiredService<ILogger<DurationLoggerFilter>>();
+    return new DurationLoggerFilter(logger);
+});
+```
 
 
 
