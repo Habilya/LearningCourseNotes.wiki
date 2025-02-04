@@ -59,6 +59,10 @@ services registration can be grouped into logical methods
 create a file `DependencyInjection.cs`
 
 ```charp
+// !!!!!!! Note the namespace usage here -- the consuming class, now doesn't have to add using statement for this class
+// Green squigly lines, but it's Ok
+namespace Microsoft.Extensions.DependencyInjection;
+
 public static class DependencyInjection
 {
 	public static ILoggingBuilder AddTeamUpWebScraperLogging(this ILoggingBuilder loggingBuilder, IConfiguration configuration)
