@@ -128,26 +128,26 @@ in `program.cs`
 
 ```csharp
 static IHostBuilder CreateHostBuilder()
-	{
-		return Host
-			.CreateDefaultBuilder()
-			.ConfigureAppConfiguration((hostContext, config) =>
-			{
-				config.AddJsonFile(CONFIG_JSON_FILE_PATH, optional: false)
-					.AddEnvironmentVariables()
-					.Build();
-			})
-			.ConfigureLogging((hostContext, logging) =>
-			{
-				logging.AddTeamUpWebScraperLogging(hostContext.Configuration);
-			})
-			.ConfigureServices((context, services) =>
-			{
-				services.AddTransient<Dashboard>();
-				services.AddSingleton<TeamUpController>();
-				services.AddTeamUpWebScraperLibraryServices(context);
-			});
-	}
+{
+	return Host
+		.CreateDefaultBuilder()
+		.ConfigureAppConfiguration((hostContext, config) =>
+		{
+			config.AddJsonFile(CONFIG_JSON_FILE_PATH, optional: false)
+				.AddEnvironmentVariables()
+				.Build();
+		})
+		.ConfigureLogging((hostContext, logging) =>
+		{
+			logging.AddTeamUpWebScraperLogging(hostContext.Configuration);
+		})
+		.ConfigureServices((context, services) =>
+		{
+			services.AddTransient<Dashboard>();
+			services.AddSingleton<TeamUpController>();
+			services.AddTeamUpWebScraperLibraryServices(context);
+		});
+}
 ```
 
 
