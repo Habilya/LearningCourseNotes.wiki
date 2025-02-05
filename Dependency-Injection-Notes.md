@@ -154,4 +154,42 @@ static IHostBuilder CreateHostBuilder()
 }
 ```
 
+## Creating decorators
+
+Timing an API request
+```csharp
+public class WeatherService : IWeatherService 
+{
+	public async Task<WeatherResponse?> GetCurrentWeatherAsync(string city)
+	{
+		var sw = Stopwatch.StartNew();
+		try 
+		{
+			var url = $"https://someapi.org/?q={city}";
+			var httpClient = _httpClientFactory.CreateClient();
+			
+			var weatherResponse = await httpClient.GetAsync(url);
+			if(weatherResponse.StatusCode == HttpStatusCode.NotFound) 
+			{
+				return null;
+			}
+			
+			var weather = await weatherResponse.Content.ReadFromJsonAsync<WeatherResponse>();
+			return weather;
+		}
+		finally 
+		{
+			sw.Stop();
+			_logger.LogInformation($"Weather retrieval for city {0}, took {1}ms",
+				city, sw.ElapsedMilliseconds);
+		}
+	}	
+}
+```
+
+metric collection should not be part of service API call...
+
+```csharp
+
+```
 
