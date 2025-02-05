@@ -186,10 +186,45 @@ public class WeatherService : IWeatherService
 	}	
 }
 ```
-
+program.cs
+```csharp
+services.AddTransient<IWeatherService, OpenWeatherService>();
+```
 metric collection should not be part of service API call...
 
 ```csharp
-
+public class LoggedWeatherService : IWeatherService // <-- Decorator of OpenWeatherService
+{
+	private readonly IWeatherService _weatherService; // <-- OpenWeatherService
+	private readonly ILogger<IWeatherService> _logger;
+	
+	public LoggedWeatherService(IWeatherService weatherService,
+		ILogger<IWeatherService> logger)
+	{
+		_weatherService = weatherService;
+		_logger = logger;
+	}
+	
+	public async Task<WeatherResponse?> GetCurrentWeatherAsync(string city)
+	{
+		var sw = Stopwatch.StartNew();
+		try 
+		{
+			return await _weatherService.GetCurrentWeatherAsync(city);
+		}
+		finally 
+		{
+			sw.Stop();
+			_logger.LogInformation($"Weather retrieval for city {0}, took {1}ms",
+				city, sw.ElapsedMilliseconds);
+		}
+	}	
+}
 ```
-
+program.cs
+```csharp
+services.AddTransient<OpenWeatherService>();
+services.AddTransient<IWeatherService>(provider => 
+    new LoggedWeatherService(provider.GetRequiredService<OpenWeatherService>(),
+        provider.GetRequiredService<ILogger<IWeatherService>>()));
+```
