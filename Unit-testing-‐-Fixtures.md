@@ -64,7 +64,8 @@ public class ClassFixtureBehaviorTests : IClassFixture<GuidTestsFixture>
 
 	public ClassFixtureBehaviorTests(ITestOutputHelper testOutputHelper, GuidTestsFixture fixture)
 	{
-		// Constructor is called once per test (but fixture constructor and dispose is called only once per ENTIRE run)
+		// Constructor is called once per test 
+		// (but fixture constructor and dispose is called only once per ENTIRE run)
 		_testOutputHelper = testOutputHelper;
 		_fixture = fixture;
 	}
