@@ -35,7 +35,8 @@ public class ClassFixtureBehaviorTests : IClassFixture<GuidTestsFixture>
 	}
 
 
-	// The Guid is different because we will have a new instance of DefaultBehaviorTests class PER TEST (ExampleTest1, ExampleTest2)
+	// The Guid is different because we will have a new instance of 
+	// DefaultBehaviorTests class PER TEST (ExampleTest1, ExampleTest2)
 	[Fact]
 	public void ExampleTest1()
 	{
