@@ -1,4 +1,4 @@
-Default behavior
+Default behavior:
 ```Csharp
 ﻿using Xunit.Abstractions;
 
@@ -31,7 +31,7 @@ public class DefaultBehaviorTests
 }
 ```
 
-
+Note the difference usninf a fixture
 
 ```Csharp
 namespace Users.Api.Tests.Unit.ClassFixture;
@@ -64,14 +64,13 @@ public class ClassFixtureBehaviorTests : IClassFixture<GuidTestsFixture>
 
 	public ClassFixtureBehaviorTests(ITestOutputHelper testOutputHelper, GuidTestsFixture fixture)
 	{
-		// Constructor is called once per test (but fixture constructor and dispose is called only once)
+		// Constructor is called once per test (but fixture constructor and dispose is called only once per ENTIRE run)
 		_testOutputHelper = testOutputHelper;
 		_fixture = fixture;
 	}
 
 
-	// The Guid is different because we will have a new instance of 
-	// ClassFixtureBehaviorTests class PER TEST (ExampleTest1, ExampleTest2)
+	// Note The Guid is SAME in both tests
 	[Fact]
 	public void ExampleTest1()
 	{
