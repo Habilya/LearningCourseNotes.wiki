@@ -1,3 +1,4 @@
+```Csharp
 ﻿using FluentAssertions;
 using System.Reflection;
 
@@ -69,3 +70,4 @@ public class PrivateMemberTests
 		actual.Should().Be(expected);
 	}
 }
+```
