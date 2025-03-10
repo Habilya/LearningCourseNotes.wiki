@@ -7,6 +7,8 @@ public SomeTestsClass
 	public SomeTestsClass()
 	{
 		_verifySettings = new VerifySettings();
+		// For some reason .ScrubMachineName() doesn't work... Thus, custom replacing scrubber
+		_verifySettings.AddScrubber(_ => _.Replace(Environment.MachineName, "{ScrubbedMachineName}"));
 		_verifySettings.UseDirectory(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"zClients\VGRA1\AnnualStatement\EXPECTED_VERIFY"));
 	}
 
