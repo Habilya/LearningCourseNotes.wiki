@@ -2,7 +2,7 @@
 
 public SomeTestsClass
 {
-	private readonly VerifySettings _verifySettings = default;
+	private readonly VerifySettings _verifySettings = default!;
 
 	public SomeTestsClass()
 	{
