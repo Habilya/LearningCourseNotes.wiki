@@ -46,9 +46,11 @@ public async Task LogEntries_ShouldMatch()
 	// Arrange
 
 	// Act
-	var actual = _fixture.Logger
+	var actual = _fixture.LoggerProcess
 		.ReceivedCalls()
-		.Select(q => q.GetArguments().First())
+		.Select(q => q.GetMethodInfo().Name == "LogError"
+			? q.GetArguments()[1]
+			: q.GetArguments().First())
 		.ToList();
 
 	// Assert
