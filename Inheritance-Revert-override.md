@@ -13,7 +13,9 @@ public class GrandBase
 	protected virtual void PopulateMetaData_Status(ECMAPINewDocumentModel documentToUpload, Regex regex, PdfElement pdfElement)
 		=> DefaultPopulateMetaData_Status(documentToUpload, regex, pdfElement);
 }
+```
 
+```CSharp
 public class SubClass : GrandBase
 {
     protected override void PopulateMetaData_Status(ECMAPINewDocumentModel documentToUpload, Regex regex, PdfElement pdfElement)
@@ -21,7 +23,9 @@ public class SubClass : GrandBase
 		// Custom logic here
 	}
 }
+```
 
+```CSharp
 // see we inherit the redifinition of PopulateMetaData_Status from SubClass
 public class SubSubClass : SubClass
 {
